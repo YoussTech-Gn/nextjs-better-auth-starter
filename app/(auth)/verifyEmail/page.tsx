@@ -60,15 +60,15 @@ function VerifyEmailContent() {
       footerLinkLabel="Sign in"
     >
       <div>
-        <p className="text-sm font-medium uppercase tracking-[0.2em] text-slate-500">
+        <p className="text-sm font-medium uppercase tracking-[0.2em] text-muted">
           Email verification
         </p>
-        <h2 className="mt-3 text-4xl font-semibold tracking-[-0.06em] text-slate-900">
+        <h2 className="mt-3 text-4xl font-semibold tracking-[-0.06em] text-main">
           Check your email
         </h2>
-        <p className="mt-4 leading-7 text-slate-600">
+        <p className="mt-4 leading-7 text-body">
           We sent a verification link to{" "}
-          <strong className="break-all font-medium text-slate-900">
+          <strong className="break-all font-medium text-main">
             {email || "your email address"}
           </strong>
           . Open it to activate your account.
@@ -78,7 +78,7 @@ function VerifyEmailContent() {
           type="button"
           onClick={resend}
           disabled={!email || sending || cooldown > 0}
-          className="mt-8 flex w-full items-center justify-center rounded-2xl bg-slate-900 px-4 py-3.5 text-base font-medium text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-8 flex w-full items-center justify-center rounded-2xl bg-action px-4 py-3.5 text-base font-medium text-action-text transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60"
         >
           {sending
             ? "Sending..."
@@ -88,7 +88,7 @@ function VerifyEmailContent() {
         </button>
 
         {msg ? (
-          <p role="status" className="mt-4 text-center text-sm text-slate-600">
+          <p role="status" className="mt-4 text-center text-sm text-body">
             {msg}
           </p>
         ) : null}
@@ -101,7 +101,7 @@ export default function VerifyEmailPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-stone-100 text-slate-600">
+        <div className="flex min-h-screen items-center justify-center bg-page text-body">
           Loading verification details...
         </div>
       }

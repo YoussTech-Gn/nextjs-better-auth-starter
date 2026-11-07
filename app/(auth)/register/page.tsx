@@ -52,17 +52,17 @@ export default function SignUpPage() {
       footerLinkLabel="Sign in">
       <form onSubmit={handleSubmit} className="w-full max-w-md">
         <div className="mb-8">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-slate-500">
+          <p className="text-sm font-medium uppercase tracking-[0.2em] text-muted">
             Sign up
           </p>
-          <h2 className="mt-3 text-4xl font-semibold tracking-[-0.06em] text-slate-900">
+          <h2 className="mt-3 text-4xl font-semibold tracking-[-0.06em] text-main">
             Get started
           </h2>
         </div>
 
         <div className="space-y-5">
           <label className="block">
-            <span className="mb-2 block text-sm font-medium text-slate-700">
+            <span className="mb-2 block text-sm font-medium text-body">
               Full name
             </span>
             <input
@@ -70,12 +70,12 @@ export default function SignUpPage() {
               placeholder="Jane Doe"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-slate-400 focus:bg-white"
+              className="w-full rounded-2xl border border-outline bg-surface-muted px-4 py-3 text-main outline-none transition placeholder:text-muted focus:border-accent focus:bg-surface"
             />
           </label>
 
           <label className="block">
-            <span className="mb-2 block text-sm font-medium text-slate-700">
+            <span className="mb-2 block text-sm font-medium text-body">
               Email
             </span>
             <input
@@ -83,12 +83,12 @@ export default function SignUpPage() {
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-slate-400 focus:bg-white"
+              className="w-full rounded-2xl border border-outline bg-surface-muted px-4 py-3 text-main outline-none transition placeholder:text-muted focus:border-accent focus:bg-surface"
             />
           </label>
 
           <label className="block">
-            <span className="mb-2 block text-sm font-medium text-slate-700">
+            <span className="mb-2 block text-sm font-medium text-body">
               Password
             </span>
             <input
@@ -96,7 +96,7 @@ export default function SignUpPage() {
               placeholder="Create a password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-slate-400 focus:bg-white"
+              className="w-full rounded-2xl border border-outline bg-surface-muted px-4 py-3 text-main outline-none transition placeholder:text-muted focus:border-accent focus:bg-surface"
             />
           </label>
         </div>
@@ -105,7 +105,7 @@ export default function SignUpPage() {
 
         <button
           type="submit"
-          className="mt-6 flex w-full items-center justify-center rounded-2xl bg-slate-900 px-4 py-3.5 text-base font-medium text-white transition hover:bg-slate-700">
+          className="mt-6 flex w-full items-center justify-center rounded-2xl bg-action px-4 py-3.5 text-base font-medium text-action-text transition hover:bg-action-hover">
           Create account
         </button>
       </form>

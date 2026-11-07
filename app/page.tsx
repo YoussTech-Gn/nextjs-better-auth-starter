@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const features = [
   {
@@ -26,11 +27,11 @@ const stats = [
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-stone-100 text-slate-900">
-      <header className="border-b border-slate-200 bg-white/80 backdrop-blur-sm space-y-24">
+    <div className="min-h-screen bg-page text-main">
+      <header className="border-b border-outline bg-surface/80 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 lg:px-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-sm font-semibold text-white">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-action text-sm font-semibold text-action-text">
               A
             </div>
             <span className="text-lg font-semibold tracking-tight">
@@ -38,27 +39,28 @@ export default function Home() {
             </span>
           </div>
 
-          <nav className="hidden items-center gap-8 text-sm text-slate-600 md:flex">
-            <a href="#features" className="transition hover:text-slate-900">
+          <nav className="hidden items-center gap-8 text-sm text-body md:flex">
+            <a href="#features" className="transition hover:text-main">
               Features
             </a>
-            <a href="#security" className="transition hover:text-slate-900">
+            <a href="#security" className="transition hover:text-main">
               Security
             </a>
-            <a href="#pricing" className="transition hover:text-slate-900">
+            <a href="#pricing" className="transition hover:text-main">
               Pricing
             </a>
           </nav>
 
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             <Link
               href="/login"
-              className="rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-400 hover:text-slate-900">
+              className="rounded-full border border-outline px-4 py-2 text-sm font-medium text-body transition hover:border-muted hover:text-main">
               Sign in
             </Link>
             <Link
               href="/register"
-              className="rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-700">
+              className="rounded-full bg-action px-4 py-2 text-sm font-semibold text-action-text transition hover:bg-action-hover">
               Create account
             </Link>
           </div>
@@ -68,15 +70,15 @@ export default function Home() {
       <main className="mx-auto max-w-6xl px-6 pb-20 pt-16 lg:px-8">
         <section className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
-            <div className="mb-6 inline-flex items-center rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 shadow-sm">
+            <div className="mb-6 inline-flex items-center rounded-full border border-outline bg-surface px-3 py-1.5 text-sm font-medium text-body shadow-sm">
               Built for teams shipping secure apps
             </div>
 
-            <h1 className="max-w-xl text-5xl font-semibold tracking-[-0.06em] text-slate-950 sm:text-6xl">
+            <h1 className="max-w-xl text-5xl font-semibold tracking-[-0.06em] text-main sm:text-6xl">
               Authentication that feels effortless.
             </h1>
 
-            <p className="mt-6 max-w-lg text-lg leading-8 text-slate-600">
+            <p className="mt-6 max-w-lg text-lg leading-8 text-body">
               Clean sign-in experiences, confident security, and a product flow
               your users can trust from day one.
             </p>
@@ -84,23 +86,23 @@ export default function Home() {
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
               <Link
                 href="/register"
-                className="inline-flex items-center justify-center rounded-full bg-slate-900 px-6 py-3 text-base font-medium text-white transition hover:bg-slate-700">
+                className="inline-flex items-center justify-center rounded-full bg-action px-6 py-3 text-base font-medium text-action-text transition hover:bg-action-hover">
                 Get started
               </Link>
               <Link
                 href="/login"
-                className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-base font-medium text-slate-800 transition hover:border-slate-400">
+                className="inline-flex items-center justify-center rounded-full border border-outline bg-surface px-6 py-3 text-base font-medium text-main transition hover:border-muted">
                 Sign in
               </Link>
             </div>
           </div>
 
-          <div className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-[0_24px_80px_rgba(15,23,42,0.08)]">
-            <div className="rounded-[22px] border border-slate-200 bg-slate-50 p-5">
+          <div className="rounded-[28px] border border-outline bg-surface p-5 shadow-[0_24px_80px_rgba(15,23,42,0.08)]">
+            <div className="rounded-[22px] border border-outline bg-surface-muted p-5">
               <div className="mb-5 flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-slate-500">Workspace</p>
-                  <h2 className="mt-1 text-xl font-semibold text-slate-900">
+                  <p className="text-sm text-muted">Workspace</p>
+                  <h2 className="mt-1 text-xl font-semibold text-main">
                     Northstar
                   </h2>
                 </div>
@@ -113,16 +115,16 @@ export default function Home() {
                 {stats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3">
-                    <span className="text-sm text-slate-500">{stat.label}</span>
-                    <span className="text-lg font-semibold text-slate-900">
+                    className="flex items-center justify-between rounded-2xl border border-outline bg-surface px-4 py-3">
+                    <span className="text-sm text-muted">{stat.label}</span>
+                    <span className="text-lg font-semibold text-main">
                       {stat.value}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-5 rounded-2xl bg-slate-900 p-4 text-white">
+              <div className="mt-5 rounded-2xl bg-sidebar p-4 text-white">
                 <p className="text-sm text-slate-300">Security score</p>
                 <div className="mt-2 flex items-end justify-between">
                   <span className="text-3xl font-semibold">94%</span>
@@ -137,10 +139,10 @@ export default function Home() {
 
         <section id="features" className="mt-24">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-medium uppercase tracking-[0.18em] text-slate-500">
+            <p className="text-sm font-medium uppercase tracking-[0.18em] text-muted">
               Features
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-slate-900 sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-main sm:text-4xl">
               Simple tools for secure product experiences.
             </h2>
           </div>
@@ -149,14 +151,14 @@ export default function Home() {
             {features.map((feature) => (
               <article
                 key={feature.title}
-                className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_12px_30px_rgba(15,23,42,0.04)]">
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-lg text-slate-900">
+                className="rounded-3xl border border-outline bg-surface p-6 shadow-[0_12px_30px_rgba(15,23,42,0.04)]">
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-muted text-lg text-accent">
                   ✓
                 </div>
-                <h3 className="text-xl font-semibold text-slate-900">
+                <h3 className="text-xl font-semibold text-main">
                   {feature.title}
                 </h3>
-                <p className="mt-3 text-base leading-7 text-slate-600">
+                <p className="mt-3 text-base leading-7 text-body">
                   {feature.description}
                 </p>
               </article>
@@ -166,24 +168,24 @@ export default function Home() {
 
         <section
           id="pricing"
-          className="mt-24 rounded-[30px] border border-slate-200 bg-white p-8 shadow-[0_16px_40px_rgba(15,23,42,0.04)] sm:p-10">
+          className="mt-24 rounded-[30px] border border-outline bg-surface p-8 shadow-[0_16px_40px_rgba(15,23,42,0.04)] sm:p-10">
           <div className="flex flex-col items-center justify-between gap-8 text-center lg:flex-row lg:text-left">
             <div>
-              <p className="text-sm font-medium uppercase tracking-[0.18em] text-slate-500">
+              <p className="text-sm font-medium uppercase tracking-[0.18em] text-muted">
                 Pricing
               </p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-slate-900 sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-main sm:text-4xl">
                 Start free. Grow when you need more.
               </h2>
             </div>
 
-            <div className="rounded-full border border-slate-200 bg-slate-50 px-6 py-4 text-left">
-              <p className="text-sm text-slate-500">From</p>
+            <div className="rounded-full border border-outline bg-surface-muted px-6 py-4 text-left">
+              <p className="text-sm text-muted">From</p>
               <div className="mt-1 flex items-baseline gap-2">
-                <span className="text-3xl font-semibold text-slate-900">
+                <span className="text-3xl font-semibold text-main">
                   $0
                 </span>
-                <span className="text-slate-500">/ month</span>
+                <span className="text-muted">/ month</span>
               </div>
             </div>
           </div>
