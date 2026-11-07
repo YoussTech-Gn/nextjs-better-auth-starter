@@ -14,10 +14,19 @@ export default function SignUpPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const { data, error } = await signUp.email({ name, email, password });
+    const { data, error } = await signUp.email({
+      name,
+      email,
+      password,
+      callbackURL: "/dashboard",
+    });
 
     if (error) {
-      setMsg(error.message ?? "Failed to create account");
+      if (error.code === "EMAIL_NOT_VERIFIED") {
+        router.push(`/verifyEmail?email=${encodeURIComponent(email)}`);
+        return;
+      }
+      setMsg(error.message ?? "Failed to sign up");
       return;
     }
 
@@ -40,17 +49,22 @@ export default function SignUpPage() {
       accent="slate"
       footerText="Already have an account?"
       footerLinkHref="/login"
-      footerLinkLabel="Sign in"
-    >
+      footerLinkLabel="Sign in">
       <form onSubmit={handleSubmit} className="w-full max-w-md">
         <div className="mb-8">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-slate-500">Sign up</p>
-          <h2 className="mt-3 text-4xl font-semibold tracking-[-0.06em] text-slate-900">Get started</h2>
+          <p className="text-sm font-medium uppercase tracking-[0.2em] text-slate-500">
+            Sign up
+          </p>
+          <h2 className="mt-3 text-4xl font-semibold tracking-[-0.06em] text-slate-900">
+            Get started
+          </h2>
         </div>
 
         <div className="space-y-5">
           <label className="block">
-            <span className="mb-2 block text-sm font-medium text-slate-700">Full name</span>
+            <span className="mb-2 block text-sm font-medium text-slate-700">
+              Full name
+            </span>
             <input
               type="text"
               placeholder="Jane Doe"
@@ -61,7 +75,9 @@ export default function SignUpPage() {
           </label>
 
           <label className="block">
-            <span className="mb-2 block text-sm font-medium text-slate-700">Email</span>
+            <span className="mb-2 block text-sm font-medium text-slate-700">
+              Email
+            </span>
             <input
               type="email"
               placeholder="you@example.com"
@@ -72,7 +88,9 @@ export default function SignUpPage() {
           </label>
 
           <label className="block">
-            <span className="mb-2 block text-sm font-medium text-slate-700">Password</span>
+            <span className="mb-2 block text-sm font-medium text-slate-700">
+              Password
+            </span>
             <input
               type="password"
               placeholder="Create a password"
@@ -87,8 +105,7 @@ export default function SignUpPage() {
 
         <button
           type="submit"
-          className="mt-6 flex w-full items-center justify-center rounded-2xl bg-slate-900 px-4 py-3.5 text-base font-medium text-white transition hover:bg-slate-700"
-        >
+          className="mt-6 flex w-full items-center justify-center rounded-2xl bg-slate-900 px-4 py-3.5 text-base font-medium text-white transition hover:bg-slate-700">
           Create account
         </button>
       </form>

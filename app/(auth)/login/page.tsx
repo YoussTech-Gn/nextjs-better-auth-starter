@@ -1,9 +1,9 @@
 "use client";
 
 import { AuthShell } from "@/components/auth-shell";
+import { signIn } from "@/utils/auth-client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { signIn } from "@/utils/auth-client";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -11,16 +11,20 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [msg, setMsg] = useState("");
   const [loading, setLoading] = useState(false);
-
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
     setMsg("");
+    // setNeedsVerify(false);
 
     const { error } = await signIn.email({ email, password });
 
     setLoading(false);
     if (error) {
+      if (error.code === "EMAIL_NOT_VERIFIED") {
+        router.push(`/verifyEmail?email=${encodeURIComponent(email)}`);
+        return;
+      }
       setMsg(error.message ?? "Failed to sign in");
       return;
     }
@@ -41,17 +45,22 @@ export default function LoginPage() {
       accent="cyan"
       footerText="Don’t have an account?"
       footerLinkHref="/register"
-      footerLinkLabel="Create one"
-    >
+      footerLinkLabel="Create one">
       <form onSubmit={handleSubmit} className="w-full max-w-md">
         <div className="mb-8">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-slate-500">Sign in</p>
-          <h2 className="mt-3 text-4xl font-semibold tracking-[-0.06em] text-slate-900">Welcome back</h2>
+          <p className="text-sm font-medium uppercase tracking-[0.2em] text-slate-500">
+            Sign in
+          </p>
+          <h2 className="mt-3 text-4xl font-semibold tracking-[-0.06em] text-slate-900">
+            Welcome back
+          </h2>
         </div>
 
         <div className="space-y-5">
           <label className="block">
-            <span className="mb-2 block text-sm font-medium text-slate-700">Email</span>
+            <span className="mb-2 block text-sm font-medium text-slate-700">
+              Email
+            </span>
             <input
               type="email"
               placeholder="you@example.com"
@@ -62,7 +71,9 @@ export default function LoginPage() {
           </label>
 
           <label className="block">
-            <span className="mb-2 block text-sm font-medium text-slate-700">Password</span>
+            <span className="mb-2 block text-sm font-medium text-slate-700">
+              Password
+            </span>
             <input
               type="password"
               placeholder="Enter your password"
@@ -78,8 +89,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="mt-6 flex w-full items-center justify-center rounded-2xl bg-slate-900 px-4 py-3.5 text-base font-medium text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-60"
-        >
+          className="mt-6 flex w-full items-center justify-center rounded-2xl bg-slate-900 px-4 py-3.5 text-base font-medium text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-60">
           {loading ? "Signing in..." : "Sign in"}
         </button>
       </form>
